@@ -41,10 +41,10 @@ const textos = {
     noVotes: "Ninguém votou ainda.",
     euros: "equivale a",
     team: [
-      { name: "Paula", nickname: "DJ da viagem", power: "Superpoder: coloca a trilha certa antes de o Uber pegar a curva.", image: "imagens/paula.jpg" },
-      { name: "Sebas", nickname: "Repórter do Calor", power: "Superpoder: avisa que está calor com mais detalhes que a previsão do tempo.", image: "imagens/sebastian.jpg" },
-      { name: "Carolina", nickname: "Capitã do Atraso", power: "Superpoder: chega cinco minutos depois de dizer que já está saindo.", image: "imagens/carolina.jpg" },
-      { name: "Renata", nickname: "Cozinheira dos Restaurantes", power: "Superpoder: encontra mesa, prato bom e sobremesa quando o grupo já saiu.", image: "imagens/renata.jpg" }
+      { name: "Paula", nickname: "DJ da viagem", power: "Superpoder: coloca a trilha certa antes de o Uber pegar a curva.", image: "imagens/Paula.png" },
+      { name: "Sebas", nickname: "Repórter do Calor", power: "Superpoder: avisa que está calor com mais detalhes que a previsão do tempo.", image: "imagens/Sebastian.png" },
+      { name: "Carolina", nickname: "Capitã do Atraso", power: "Superpoder: chega cinco minutos depois de dizer que já está saindo.", image: "imagens/Carolina.png" },
+      { name: "Renata", nickname: "Cozinheira dos Restaurantes", power: "Superpoder: encontra mesa, prato bom e sobremesa quando o grupo já saiu.", image: "imagens/Renata.png" }
     ],
     trips: [
       { id: "acucar", name: "Pão de Açúcar", description: "Subir, respirar fundo e fingir que o vento bagunçou o cabelo de propósito.", price: "R$ 210+", euro: "€ 34+", image: "imagens/acucar.jpg" },
@@ -111,10 +111,10 @@ const textos = {
     noVotes: "Todavía nadie ha votado.",
     euros: "equivale a",
     team: [
-      { name: "Paula", nickname: "DJ del viaje", power: "Superpoder: pone el playlist perfecto antes de que el Uber tome la curva.", image: "imagens/paula.jpg" },
-      { name: "Sebas", nickname: "Reportero del Calor", power: "Superpoder: anuncia el calor con más precisión que la aplicación del clima.", image: "imagens/sebastian.jpg" },
-      { name: "Carolina", nickname: "Capitana del Retraso", power: "Superpoder: llega cinco minutos después de decir que ya está saliendo.", image: "imagens/carolina.jpg" },
-      { name: "Renata", nickname: "Chef de Restaurantes", power: "Superpoder: encuentra mesa, buen plato y postre aunque el grupo ya haya salido.", image: "imagens/renata.jpg" }
+      { name: "Paula", nickname: "DJ del viaje", power: "Superpoder: pone el playlist perfecto antes de que el Uber tome la curva.", image: "imagens/Paula.png" },
+      { name: "Sebas", nickname: "Reportero del Calor", power: "Superpoder: anuncia el calor con más precisión que la aplicación del clima.", image: "imagens/Sebastian.png" },
+      { name: "Carolina", nickname: "Capitana del Retraso", power: "Superpoder: llega cinco minutos después de decir que ya está saliendo.", image: "imagens/Carolina.png" },
+      { name: "Renata", nickname: "Chef de Restaurantes", power: "Superpoder: encuentra mesa, buen plato y postre aunque el grupo ya haya salido.", image: "imagens/Renata.png" }
     ],
     trips: [
       { id: "acucar", name: "Pão de Açúcar", description: "Subir, respirar profundo y fingir que el viento despeinó a propósito.", price: "R$ 210+", euro: "€ 34+", image: "imagens/acucar.jpg" },
