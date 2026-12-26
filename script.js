@@ -76,38 +76,72 @@ function renderTrips() {
   });
 }
 
+function renderNature() {
+  const grid = document.getElementById("nature-grid");
+  grid.innerHTML = t("nature").map((trip) => `
+    <article class="trip-card">
+      <div class="trip-photo" data-photo="${trip.image}" data-alt="${t("tripAltPrefix")} ${trip.name}">
+        ${trip.hard ? `<span class="hard-badge">${t("hardLevel")}</span>` : ""}
+        <svg width="145" height="145" viewBox="0 0 145 145" aria-hidden="true">
+          <circle cx="72" cy="72" r="68" fill="#ffd447" stroke="#18222f" stroke-width="5"/>
+          <path d="M25 112L61 48l18 30 11-18 31 52z" fill="#56c596" stroke="#18222f" stroke-width="5" stroke-linejoin="round"/>
+          <circle cx="108" cy="35" r="15" fill="#ff8a38" stroke="#18222f" stroke-width="4"/>
+        </svg>
+      </div>
+      <div class="trip-copy">
+        <h3>${trip.name}</h3>
+        <p>${trip.description}</p>
+        <span class="price">${trip.price}</span>
+        <span class="euro">${trip.euro}</span>
+        <span class="trip-tip">${t("tip")}: ${trip.tip}</span>
+      </div>
+    </article>
+  `).join("");
+
+  grid.querySelectorAll(".trip-photo").forEach((element) => {
+    renderPhoto(element, element.dataset.photo, element.dataset.alt);
+  });
+}
+
 function renderVotes() {
   const voter = document.getElementById("voter");
-  voter.innerHTML = t("team").map((person) => `<option value="${person.name}">${person.name}</option>`).join("");
   const savedVoter = localStorage.getItem("rio-voter");
-  if (savedVoter && t("team").some((person) => person.name === savedVoter)) voter.value = savedVoter;
+  voter.value = savedVoter || "";
 
   const options = document.getElementById("vote-options");
-  options.innerHTML = t("trips").map((trip) => `
+  const allTrips = [...t("trips"), ...t("nature")];
+  options.innerHTML = allTrips.map((trip) => `
     <label class="vote-option">
       <input type="checkbox" value="${trip.id}" data-trip-name="${trip.name}" />
       <span>${trip.name}</span>
     </label>
   `).join("");
 
-  voter.addEventListener("change", () => {
-    localStorage.setItem("rio-voter", voter.value);
+  voter.oninput = () => {
+    const name = voter.value.trim();
+    localStorage.setItem("rio-voter", name);
     updateCheckboxes();
-  });
-  options.addEventListener("change", saveCurrentVoter);
+  };
+  options.onchange = saveCurrentVoter;
   updateCheckboxes();
   renderRanking();
 }
 
 function updateCheckboxes() {
-  const voter = document.getElementById("voter").value;
+  const name = document.getElementById("voter").value.trim();
   document.querySelectorAll("#vote-options input").forEach((checkbox) => {
-    checkbox.checked = !!(currentVotes[voter] || []).includes(checkbox.value);
+    checkbox.checked = !!(currentVotes[name] || []).includes(checkbox.value);
+    checkbox.disabled = !name;
   });
 }
 
 function saveCurrentVoter() {
-  const voter = document.getElementById("voter").value;
+  const voter = document.getElementById("voter").value.trim();
+  if (!voter) {
+    document.getElementById("vote-status").textContent = t("nameRequired");
+    updateCheckboxes();
+    return;
+  }
   currentVotes[voter] = [...document.querySelectorAll("#vote-options input:checked")].map((input) => input.value);
   saveVotes();
   renderRanking();
@@ -116,7 +150,7 @@ function saveCurrentVoter() {
 function renderRanking() {
   const counts = {};
   Object.values(currentVotes).forEach((ids) => ids.forEach((id) => counts[id] = (counts[id] || 0) + 1));
-  const ranked = t("trips").map((trip) => ({ trip, count: counts[trip.id] || 0 }))
+  const ranked = [...t("trips"), ...t("nature")].map((trip) => ({ trip, count: counts[trip.id] || 0 }))
     .sort((a, b) => b.count - a.count);
   document.getElementById("ranking-list").innerHTML = ranked.map(({ trip, count }) =>
     `<li>${trip.name} <span>— ${count}</span></li>`
@@ -142,6 +176,7 @@ function applyLanguage() {
   langButton.setAttribute("aria-label", t("langAria"));
   renderTeam();
   renderTrips();
+  renderNature();
   renderDictionary();
   renderVotes();
   const hero = document.querySelector(".hero-image");
@@ -158,9 +193,9 @@ function updateCountdown() {
 }
 
 function copyVote() {
-  const voter = document.getElementById("voter").value;
+  const voter = document.getElementById("voter").value.trim();
   const ids = currentVotes[voter] || [];
-  const names = t("trips").filter((trip) => ids.includes(trip.id)).map((trip) => trip.name);
+  const names = [...t("trips"), ...t("nature")].filter((trip) => ids.includes(trip.id)).map((trip) => trip.name);
   const message = `${voter}: ${names.join(", ") || t("noVotes")}`;
   const button = document.getElementById("copy-vote");
   if (navigator.clipboard && window.isSecureContext) {
@@ -183,6 +218,60 @@ function fallbackCopy(message, button) {
   textarea.remove();
   if (copied) button.textContent = t("copyReady");
   else alert(t("copyFallback"));
+}
+
+async function sendVote() {
+  const voterInput = document.getElementById("voter");
+  const name = voterInput.value.trim();
+  const status = document.getElementById("vote-status");
+  const sendButton = document.getElementById("send-vote");
+  const copyButton = document.getElementById("copy-vote");
+
+  if (!name) {
+    status.textContent = t("nameRequired");
+    voterInput.focus();
+    return;
+  }
+
+  const ids = currentVotes[name] || [];
+  const selected = [...t("trips"), ...t("nature")]
+    .filter((trip) => ids.includes(trip.id))
+    .map((trip) => trip.name);
+
+  const payload = {
+    nome: name,
+    idioma: lang === "pt" ? "Português do Brasil" : "Español de Colombia",
+    data: new Date().toISOString(),
+    passeios: selected.join("\n") || t("noVotes"),
+    _subject: `Voto da viagem ao Rio - ${name}`,
+    _captcha: "false",
+    _template: "table"
+  };
+
+  sendButton.disabled = true;
+  status.textContent = t("sending");
+
+  try {
+    const response = await fetch("https://formsubmit.co/ajax/renata_samira95@hotmail.com", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify(payload)
+    });
+
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const result = await response.json();
+    if (!result.success) throw new Error("FormSubmit rejected the submission");
+
+    status.textContent = t("sendSuccess");
+  } catch (error) {
+    status.textContent = t("sendError");
+    copyButton.hidden = false;
+  } finally {
+    sendButton.disabled = false;
+  }
 }
 
 function launchConfetti() {
@@ -227,6 +316,7 @@ document.getElementById("lang-button").addEventListener("click", () => {
   applyLanguage();
 });
 document.getElementById("copy-vote").addEventListener("click", copyVote);
+document.getElementById("send-vote").addEventListener("click", sendVote);
 document.getElementById("danger-button").addEventListener("click", launchConfetti);
 
 applyLanguage();

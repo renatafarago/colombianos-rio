@@ -143,6 +143,21 @@ h2 { font-size: clamp(38px, 5vw, 68px); }
 .trip-photo { height: 190px; }
 .trip-card .price { display: block; margin-top: 14px; font-weight: 900; }
 .trip-card .euro { color: #666; font-size: 14px; }
+.nature-section { background: #dff7ed; }
+.trip-tip { display: block; margin-top: 10px; color: #3a604d; font-weight: 800; }
+.hard-badge {
+  position: absolute;
+  margin: 12px;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  padding: 7px 10px;
+  background: #ff4d4d;
+  color: white;
+  font-size: 12px;
+  font-weight: 900;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.trip-photo { position: relative; }
 
 .vote-section { background: var(--blue); }
 .vote-layout { display: grid; grid-template-columns: 1.25fr .75fr; gap: 24px; }
@@ -155,6 +170,14 @@ h2 { font-size: clamp(38px, 5vw, 68px); }
 }
 .vote-panel label { display: block; margin-bottom: 8px; font-weight: 900; }
 .vote-panel select {
+  width: 100%;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  padding: 12px;
+  background: white;
+  margin-bottom: 18px;
+}
+.vote-panel input[type="text"] {
   width: 100%;
   border: 2px solid var(--ink);
   border-radius: 12px;
@@ -185,6 +208,20 @@ h2 { font-size: clamp(38px, 5vw, 68px); }
   font-weight: 900;
   box-shadow: 4px 4px 0 var(--ink);
 }
+.send-button {
+  width: 100%;
+  margin-top: 14px;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  padding: 13px;
+  background: var(--green);
+  color: var(--ink);
+  font-weight: 900;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.send-button:disabled { cursor: not-allowed; opacity: .55; box-shadow: none; }
+.email-warning { margin: 16px 0 0; font-size: 14px; font-weight: 700; }
+.vote-status { min-height: 22px; margin: 12px 0 0; font-weight: 800; }
 
 .dictionary-section { background: var(--pink); }
 .dictionary-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }

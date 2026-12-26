@@ -1,8 +1,8 @@
 const textos = {
   pt: {
-    brand: "RIO DOS 4",
+    brand: "COLOMBIANOS NO RIO",
     heroEyebrow: "19 de fevereiro — 2 de março de 2027",
-    heroTitle: "Rio dos 4: férias, protetor solar e zero planejamento confiável",
+    heroTitle: "Colombianos no Rio",
     heroSubtitle: "Duas brasileiras, dois colombianos e um destino que não cabe em uma única selfie.",
     heroAlt: "Ilustração do Rio de Janeiro com sol, montanhas e o grupo de amigos",
     days: "dias", hours: "horas", minutes: "min", seconds: "seg",
@@ -11,10 +11,12 @@ const textos = {
     tripsEyebrow: "Agenda de possíveis emergências",
     tripsTitle: "Passeios",
     tripAltPrefix: "Ilustração de",
+    natureEyebrow: "Verde e patrimônio",
+    natureTitle: "Natureza e cultura",
     voteEyebrow: "Democracia carioca",
     voteTitle: "Vote sem briga (promessa)",
     voteIntro: "Cada viajante escolhe os passeios favoritos. O resultado fica salvo neste navegador.",
-    whoVotes: "Quem está votando?",
+    whoVotes: "Escreva seu nome",
     rankingTitle: "Ranking dos sonhos",
     copyVote: "Copiar voto para o grupo",
     dictEyebrow: "Portunhol com diploma",
@@ -26,14 +28,23 @@ const textos = {
     langAria: "Cambiar a español",
     copyReady: "Voto copiado! Cole no grupo.",
     copyFallback: "Não deu para copiar automaticamente.",
+    sendVote: "Enviar meu voto",
+    emailWarning: "Seu voto será enviado por e-mail à organizadora.",
+    sending: "Enviando...",
+    sendSuccess: "Voto enviado por e-mail. Obrigado!",
+    sendError: "Não foi possível enviar o voto.",
+    nameRequired: "Escreva seu nome antes de votar.",
+    hardLevel: "NÍVEL HARD",
+    openAddress: "Endereço",
+    tip: "Dica",
     voteSaved: "Voto salvo neste navegador",
     noVotes: "Ninguém votou ainda.",
     euros: "equivale a",
     team: [
-      { name: "Paula", nickname: "Chefe do Clima", power: "Superpoder: acha sol embaixo da nuvem.", image: "imagens/paula.jpg" },
-      { name: "Sebastian", nickname: "Capitão Atraso", power: "Superpoder: chega cinco minutos depois de dizer que já está chegando.", image: "imagens/sebastian.jpg" },
-      { name: "Carolina", nickname: "Guardiã do Pão", power: "Superpoder: identifica a melhor padaria a 200 metros.", image: "imagens/carolina.jpg" },
-      { name: "Renata", nickname: "DJ do Táxi", power: "Superpoder: cria a trilha perfeita antes do sinal abrir.", image: "imagens/renata.jpg" }
+      { name: "Paula", nickname: "DJ da viagem", power: "Superpoder: coloca a trilha certa antes de o Uber pegar a curva.", image: "imagens/paula.jpg" },
+      { name: "Sebas", nickname: "Repórter do Calor", power: "Superpoder: avisa que está calor com mais detalhes que a previsão do tempo.", image: "imagens/sebastian.jpg" },
+      { name: "Carolina", nickname: "Capitã do Atraso", power: "Superpoder: chega cinco minutos depois de dizer que já está saindo.", image: "imagens/carolina.jpg" },
+      { name: "Renata", nickname: "Cozinheira dos Restaurantes", power: "Superpoder: encontra mesa, prato bom e sobremesa quando o grupo já saiu.", image: "imagens/renata.jpg" }
     ],
     trips: [
       { id: "acucar", name: "Pão de Açúcar", description: "Subir, respirar fundo e fingir que o vento bagunçou o cabelo de propósito.", price: "R$ 210+", euro: "€ 34+", image: "imagens/acucar.jpg" },
@@ -44,6 +55,12 @@ const textos = {
       { id: "arraial", name: "Barco em Arraial do Cabo", description: "Águas transparentes e decisões transparentes: levar ou não levar creme solar?", price: "R$ 85–195", euro: "€ 14–32", image: "imagens/arraial.jpg" },
       { id: "mocellin", name: "Mocellin Churrascaria", description: "Rodízio de carne; rodízio das desculpas para comer mais uma fatia.", price: "R$ 195+", euro: "€ 32+", image: "imagens/mocellin.jpg" }
     ],
+    nature: [
+      { id: "tijuca", name: "Floresta da Tijuca", description: "Entrada grátis no parque, trilhas, cachoeiras e macacos fingindo que não viram o seu lanche.", price: "Entrada grátis", euro: "€ 0", tip: "Ir de manhã.", image: "imagens/tijuca.jpg" },
+      { id: "gavea", name: "Pedra da Gávea", description: "O esforço é real, a vista compensa e o macaco não vai carregar ninguém. Trilha difícil de 6 a 8 horas, com a Carrasqueira exigindo guia e corda.", price: "Entrada grátis", euro: "Guia: R$ 160–240 / €26–40 por pessoa", tip: "Começar cedo e não ir com chuva.", hard: true, image: "imagens/gavea.jpg" },
+      { id: "vista-chinesa", name: "Vista Chinesa", description: "Mirante grátis dentro da Floresta da Tijuca. A paisagem é chinesa no nome, a vista é carioca no espanto.", price: "Entrada grátis", euro: "€ 0", tip: "Ir de carro ou app e combinar a volta.", image: "imagens/vista-chinesa.jpg" },
+      { id: "gabinete", name: "Real Gabinete Português de Leitura", description: "Livros lindos, silêncio absoluto e um desafio: não assustar o arquitetônico.", price: "Entrada grátis", euro: "€ 0", tip: "Segunda a sexta, 10h–17h · Rua Luís de Camões, 30 · Não usar flash.", image: "imagens/gabinete.jpg" }
+    ],
     dictionary: [
       { pt: "Tá bom", es: "Está bien", note: "Pode significar acordo ou “já estamos atrasados, mas segue o baile”." },
       { pt: "Salgado", es: "Salado", note: "Aqui é petisco. Quando a conta chega, todos ficam 'salados'." },
@@ -53,9 +70,9 @@ const textos = {
     ]
   },
   es: {
-    brand: "RÍO DE LOS 4",
+    brand: "COLOMBIANOS EN RÍO",
     heroEyebrow: "19 de febrero — 2 de marzo de 2027",
-    heroTitle: "Río de los 4: vacaciones, protector solar y cero planes que sean confiables",
+    heroTitle: "Colombianos en Río",
     heroSubtitle: "Dos brasileñas, dos colombianos y un destino que no cabe en una sola selfie.",
     heroAlt: "Ilustración de Río de Janeiro con sol, montañas y el grupo de amigos",
     days: "días", hours: "horas", minutes: "min", seconds: "seg",
@@ -64,10 +81,12 @@ const textos = {
     tripsEyebrow: "Agenda de posibles emergencias",
     tripsTitle: "Planazos",
     tripAltPrefix: "Ilustración de",
+    natureEyebrow: "Verde y patrimonio",
+    natureTitle: "Naturaleza y cultura",
     voteEyebrow: "Democracia carioca",
     voteTitle: "Voten sin peleas (promesa)",
     voteIntro: "Cada viajero elige sus planes favoritos. El resultado se guarda solo en este navegador.",
-    whoVotes: "¿Quién está votando?",
+    whoVotes: "Escribe tu nombre",
     rankingTitle: "Ranking de sueños",
     copyVote: "Copiar el voto para el grupo",
     dictEyebrow: "Portuñol con diploma",
@@ -79,14 +98,23 @@ const textos = {
     langAria: "Mudar para português",
     copyReady: "¡Voto copiado! Pégalo en el grupo.",
     copyFallback: "No se pudo copiar automáticamente.",
+    sendVote: "Enviar mi voto",
+    emailWarning: "Tu voto será enviado por correo a la organizadora.",
+    sending: "Enviando...",
+    sendSuccess: "Voto enviado por correo. ¡Gracias!",
+    sendError: "No fue posible enviar el voto.",
+    nameRequired: "Escribe tu nombre antes de votar.",
+    hardLevel: "NIVEL DIFÍCIL",
+    openAddress: "Dirección",
+    tip: "Consejo",
     voteSaved: "Voto guardado en este navegador",
     noVotes: "Todavía nadie ha votado.",
     euros: "equivale a",
     team: [
-      { name: "Paula", nickname: "Jefa del Clima", power: "Superpoder: encuentra sol debajo de una nube.", image: "imagens/paula.jpg" },
-      { name: "Sebastian", nickname: "Capitán Retraso", power: "Superpoder: llega cinco minutos después de decir que ya va llegando.", image: "imagens/sebastian.jpg" },
-      { name: "Carolina", nickname: "Guardiana del Pan", power: "Superpoder: encuentra la mejor panadería a 200 metros.", image: "imagens/carolina.jpg" },
-      { name: "Renata", nickname: "DJ del Taxi", power: "Superpoder: arma el playlist perfecto antes de que cambie el semáforo.", image: "imagens/renata.jpg" }
+      { name: "Paula", nickname: "DJ del viaje", power: "Superpoder: pone el playlist perfecto antes de que el Uber tome la curva.", image: "imagens/paula.jpg" },
+      { name: "Sebas", nickname: "Reportero del Calor", power: "Superpoder: anuncia el calor con más precisión que la aplicación del clima.", image: "imagens/sebastian.jpg" },
+      { name: "Carolina", nickname: "Capitana del Retraso", power: "Superpoder: llega cinco minutos después de decir que ya está saliendo.", image: "imagens/carolina.jpg" },
+      { name: "Renata", nickname: "Chef de Restaurantes", power: "Superpoder: encuentra mesa, buen plato y postre aunque el grupo ya haya salido.", image: "imagens/renata.jpg" }
     ],
     trips: [
       { id: "acucar", name: "Pão de Açúcar", description: "Subir, respirar profundo y fingir que el viento despeinó a propósito.", price: "R$ 210+", euro: "€ 34+", image: "imagens/acucar.jpg" },
@@ -96,6 +124,12 @@ const textos = {
       { id: "maracana", name: "Maracanã", description: "Un estadio tan enorme que hasta el grupo podría verse organizado.", price: "R$ 115", euro: "€ 19", image: "imagens/maracana.jpg" },
       { id: "arraial", name: "Barco en Arraial do Cabo", description: "Aguas transparentes y decisiones igualmente claras: ¿traer o no traer protector?", price: "R$ 85–195", euro: "€ 14–32", image: "imagens/arraial.jpg" },
       { id: "mocellin", name: "Mocellin Churrascaria", description: "Rodízio de carne; vuelta de excusas para comer otra rodaja.", price: "R$ 195+", euro: "€ 32+", image: "imagens/mocellin.jpg" }
+    ],
+    nature: [
+      { id: "tijuca", name: "Floresta da Tijuca", description: "Entrada gratis al parque, senderos, cascadas y monos fingiendo que no vieron tu refrigerio.", price: "Entrada gratis", euro: "€ 0", tip: "Ir por la mañana.", image: "imagens/tijuca.jpg" },
+      { id: "gavea", name: "Pedra da Gávea", description: "El esfuerzo es real, la vista compensa y los monos no cargarán a nadie. Sendero difícil de 6 a 8 horas; la Carrasqueira exige guía y cuerda.", price: "Entrada gratis", euro: "Guía: R$ 160–240 / €26–40 por persona", tip: "Salir temprano y no ir si llueve.", hard: true, image: "imagens/gavea.jpg" },
+      { id: "vista-chinesa", name: "Vista Chinesa", description: "Mirador gratis dentro del Parque da Tijuca. El nombre suena chino y la vista pone a todos a hablar portuñol.", price: "Entrada gratis", euro: "€ 0", tip: "Ir en carro o app y acordar el regreso.", image: "imagens/vista-chinesa.jpg" },
+      { id: "gabinete", name: "Real Gabinete Português de Leitura", description: "Libros preciosos, silencio absoluto y un reto: no asustar a la arquitectura.", price: "Entrada gratis", euro: "€ 0", tip: "Lunes a viernes, 10h–17h · Rua Luís de Camões, 30 · No usar flash.", image: "imagens/gabinete.jpg" }
     ],
     dictionary: [
       { pt: "Tá bom", es: "Está bien", note: "Puede ser acuerdo o “ya vamos tarde, pero a ver cómo sale”." },

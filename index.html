@@ -4,12 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#ff5a5f" />
-    <title>Rio dos 4</title>
+    <title>Colombianos no Rio</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="#inicio" data-i18n="brand">RIO DOS 4</a>
+      <a class="brand" href="#inicio" data-i18n="brand">COLOMBIANOS NO RIO</a>
       <button class="lang-button" id="lang-button" type="button" aria-label="Cambiar a español">
         🇪🇸 Español
       </button>
@@ -49,6 +49,14 @@
         <div class="trip-grid" id="trip-grid"></div>
       </section>
 
+      <section class="section nature-section" id="natureza">
+        <div class="section-heading">
+          <p class="eyebrow" data-i18n="natureEyebrow"></p>
+          <h2 data-i18n="natureTitle"></h2>
+        </div>
+        <div class="trip-grid" id="nature-grid"></div>
+      </section>
+
       <section class="section vote-section" id="votacao">
         <div class="section-heading">
           <p class="eyebrow" data-i18n="voteEyebrow"></p>
@@ -58,8 +66,11 @@
         <div class="vote-layout">
           <div class="vote-panel">
             <label for="voter" data-i18n="whoVotes"></label>
-            <select id="voter"></select>
+            <input id="voter" type="text" autocomplete="name" maxlength="80" />
             <div class="vote-options" id="vote-options"></div>
+            <p class="email-warning" data-i18n="emailWarning"></p>
+            <button class="send-button" id="send-vote" type="button" data-i18n="sendVote"></button>
+            <p class="vote-status" id="vote-status" role="status" aria-live="polite"></p>
           </div>
           <aside class="ranking" aria-live="polite">
             <h3 data-i18n="rankingTitle"></h3>
